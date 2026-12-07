@@ -33,7 +33,7 @@ A command-line tool and Swift library for Apple Calendar and Reminders — query
 - macOS 15+
 - Swift 5.9+
 
-> **Permissions:** Calendars and Reminders are prompted on first use. The binary embeds the required usage strings in its `__TEXT,__info_plist` section — a bare SPM executable has no bundle, so without that the system denies silently.
+> **Permissions:** Calendars and Reminders are prompted on first use, **in the tool's own name** ("ArrayPress Agenda"), so they work from any app that runs it, the Claude desktop app included, and the answers survive upgrades. The release is signed with the ArrayPress Developer ID and ships inside an invisible `agenda.app`. Reminders' tags, sections and smart lists also need Full Disk Access: add ArrayPress Agenda with the **+** in System Settings ▸ Privacy & Security ▸ Full Disk Access (at `$(brew --prefix)/opt/agenda/libexec/agenda.app`).
 
 ## Installation
 
@@ -194,7 +194,7 @@ store built from it matched the live one column for column.
 - **Joined by id.** A store row's identifier is the reminder's EventKit id; measured on this Mac,
   1 of 1 EventKit reminders joined (the store held no other live rows). `agenda doctor` reports the
   join for yours.
-- **Needs Full Disk Access** for the terminal. Without it — or with no store, or a store shaped
+- **Needs Full Disk Access** for ArrayPress Agenda (see Permissions above). Without it — or with no store, or a store shaped
   differently — reminders print as before, without tags, and one note on stderr says why. `--tag`,
   `--section`, `tags` and `smartlists` cannot answer without the store and exit 3 (access) or 5.
 - **JSON:** `tags` (an array, empty when there are none), `section` and `parentID`, present only

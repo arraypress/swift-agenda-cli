@@ -91,7 +91,7 @@ enum TagShortcuts {
         } catch let error as CLIError {
             throw error
         } catch {
-            throw CLIError.upstream("Could not list your shortcuts: \(error.localizedDescription)", service: "agenda")
+            throw CLIError.upstream(PermissionHolder.named("Could not list your shortcuts: \(error.localizedDescription)"), service: "agenda")
         }
     }
 

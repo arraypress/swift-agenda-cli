@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.3.0"),
-        .package(url: "https://github.com/arraypress/swift-cli-kit.git", from: "0.20.0"),
+        .package(url: "https://github.com/arraypress/swift-cli-kit.git", from: "0.26.1"),
         .package(url: "https://github.com/arraypress/swift-agenda-kit.git", from: "0.3.0"),
         // Tags are written through a helper shortcut (EventKit has no tag API).
         .package(url: "https://github.com/arraypress/swift-apple-shortcuts.git", from: "0.2.0"),

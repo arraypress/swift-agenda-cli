@@ -7,10 +7,12 @@
     <key>CFBundleName</key>
     <string>agenda</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.4.2</string>
+    <string>1.5.0</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>agenda reads and edits your calendar events from the command line.</string>
+    <string>The agenda command-line tool reads and edits your calendar events when you, or Claude, run it. Nothing leaves this Mac.</string>
     <key>NSRemindersFullAccessUsageDescription</key>
-    <string>agenda reads and edits your reminders from the command line.</string>
+    <string>The agenda command-line tool reads and edits your reminders when you, or Claude, run it. Nothing leaves this Mac.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>The agenda command-line tool asks Calendar to open a day, and checks for calendars only Calendar can see.</string>
 </dict>
 </plist>

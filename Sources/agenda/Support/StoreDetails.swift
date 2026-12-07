@@ -45,7 +45,7 @@ enum StoreDetails {
     var note: String? {
         switch self {
         case .unavailable(let error):
-            return "Note: \(error.localizedDescription) "
+            return "Note: \(PermissionHolder.named(error.localizedDescription)) "
                  + "Reminders are shown from EventKit without tags, sections or subtasks."
         case .read(let contents) where !contents.isKnownVersion:
             return "Note: the Reminders store is model \(contents.modelVersion ?? "unknown"), newer than "
@@ -63,10 +63,10 @@ enum StoreDetails {
         switch self {
         case .read(let contents): return contents
         case .unavailable(let error):
-            let message = "\(purpose) needs the Reminders store: \(error.localizedDescription)"
+            let message = "\(purpose) needs the Reminders store: \(PermissionHolder.named(error.localizedDescription))"
             if case .notPermitted = error {
                 throw CLIError.authRequired(message, service: "agenda",
-                                            hint: "System Settings ▸ Privacy & Security ▸ Full Disk Access")
+                                            hint: "System Settings ▸ Privacy & Security ▸ Full Disk Access" + (PermissionHolder.appName.map { ": add \($0) with +" } ?? ""))
             }
             throw CLIError.upstream(message, service: "agenda")
         }

@@ -64,7 +64,7 @@ struct DoctorCommand: AgendaVerb {
     private func storeCheck() async -> Check {
         switch StoreDetails.load() {
         case .unavailable(let error):
-            return Check(name: "Reminders store", status: "not read — \(error.localizedDescription)", remedy: nil)
+            return Check(name: "Reminders store", status: "not read — \(PermissionHolder.named(error.localizedDescription))", remedy: nil)
         case .read(let contents):
             var status = "readable · model \(contents.modelVersion ?? "unknown")"
                 + (contents.isKnownVersion ? "" : " (unverified)") + " · \(contents.storeCount) store files"

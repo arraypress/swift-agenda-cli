@@ -1,5 +1,5 @@
 {
-  "originHash" : "b6e356fa3e901418ec5c1f5e50aa6107833c170d5fc911b950b1db86e9a04581",
+  "originHash" : "09d3fb6e948f7a55561be6a039666eef5d91cfdad4f62c7e457294c9995608db",
   "pins" : [
     {
       "identity" : "swift-agenda-kit",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/arraypress/swift-cli-kit.git",
       "state" : {
-        "revision" : "ace3aca90392e803547ac9faec9171ccc94b53bb",
-        "version" : "0.24.0"
+        "revision" : "f893cb1dbd2068f138f6dd9c9c3b24648bff79a3",
+        "version" : "0.26.1"
       }
     },
     {

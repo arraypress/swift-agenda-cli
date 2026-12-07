@@ -11,7 +11,7 @@ import ArgumentParser
 import CLIKit
 import Foundation
 
-struct AgendaCommand: AsyncParsableCommand, ServiceProviding {
+struct AgendaCommand: AsyncParsableCommand, ServiceProviding, OwnsPrivacyPermissions {
 
     /// Local, and nothing to authenticate against. The gates are macOS privacy permissions,
     /// which are not credentials and cannot be stored.
@@ -33,7 +33,7 @@ struct AgendaCommand: AsyncParsableCommand, ServiceProviding {
             Dates accept plain language — now, today, tomorrow, next friday, +2d,
             "tomorrow 9am" — as well as ISO 8601 like 2026-07-19T14:00.
             """,
-        version: "1.4.2",
+        version: "1.5.0",
         subcommands: [
             EventsCommand.self,
             TodayCommand.self,
